@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "guest-scrub-limit",
+    "kind": "interactive",
+    "goal": "A guest scrubs three files and is asked to sign in on the fourth",
+    "requirementIndexes": [
+      7,
+      8,
+      9
+    ],
+    "acceptanceCriteriaIndexes": [
+      1,
+      3
+    ],
+    "steps": [
+      "Upload fixtures/photo.jpg to the file input",
+      "Press the Scrub button",
+      "Upload fixtures/photo.jpg to the file input",
+      "Press the Scrub button",
+      "Upload fixtures/photo.jpg to the file input",
+      "Press the Scrub button",
+      "Upload fixtures/photo.jpg to the file input",
+      "Press the Scrub button"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "photo.jpg"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "SHA-256"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "photo.jpg"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "SHA-256"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "photo.jpg"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "SHA-256"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "photo.jpg"
+      },
+      {
+        "afterStep": 7,
+        "expectText": "sign in"
+      }
+    ],
+    "fixtures": [
+      {
+        "kind": "jpg",
+        "name": "photo.jpg"
+      }
+    ]
+  }
+}

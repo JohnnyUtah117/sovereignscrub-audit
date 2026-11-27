@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "flows": {
+    "admin-endpoints": {
+      "flowId": "admin-endpoints",
+      "specDigest": "d59b4ac65e5969e716166d0596c54d0b5eae6e24b912ecb2ad5e55f2e96704e9",
+      "status": "record-failed",
+      "recordedAt": "2026-11-26T06:50:52.218Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [],
+      "quarantined": true,
+      "quarantineFailure": "at steps[0] (\"Sign in\"): act ACTION_FAILED: during this run, ii: register failed: it gave up with the sign-in window still open after 60000 ms; clicked nothing; it shows no known control; agent.act failed: Sign-in did not complete. The first attempt ended with the alert \"Sign-in did not complete. Try again.\" and the page stayed on Guest. On the second attempt the Internet Identity window was stil…"
+    },
+    "commit-and-ledger": {
+      "flowId": "commit-and-ledger",
+      "specDigest": "151306b3301703a7756fd47c3de3493b88ce71cda0c281bdc256c25c70f9ec47",
+      "status": "record-failed",
+      "recordedAt": "2026-11-26T06:50:52.217Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [],
+      "quarantined": true,
+      "quarantineFailure": "at steps[0] (\"Sign in\"): act ACTION_FAILED: during this run, ii: register failed: it gave up with the sign-in window still open after 60000 ms; clicked nothing; it shows no known control; agent.act failed: Sign-in did not complete. I tapped \"Sign in with Internet Identity\" twice. The first attempt ended with the alert \"Sign-in did not complete. Try again.\" The second was still on \"Signing in…\" af…"
+    },
+    "guest-scrub-limit": {
+      "flowId": "guest-scrub-limit",
+      "specDigest": "52ab3f0bca3e662ef9e18e7365697a0907f29a2c72cff1c1e775f7fdebab7088",
+      "status": "recorded",
+      "recordedAt": "2026-11-26T05:36:16.803Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "1450cbfc85162ef99bbb48c163ad064610e313b8ade99604e7cf7b106bebbe0d.json",
+        "9b0ce637d69767f22db7efa54726f9be71be79a3886226ca59c9fd484abb2827.json",
+        "1591718f5bb48fe034cd09609281cf64304d9e5ec8ec5c46d193d69f63120e19.json",
+        "e0f459b855935bf995e9cd1d328253a5ca9f5475cf44b5ad8a4ce1dd244effa8.json",
+        "f69ff8caaf8230b2999750a6e05be9c6465470d9a08ec91cbd7c59748be31871.json",
+        "219defc1d3fb93afad5c6c91d0563b42ee2671b424aa93afcaa8db0fc2a965ea.json",
+        "0853f3f43b7f4c874f57334a244821d94565cc8bb91ae016873af3ee44733cb8.json",
+        "8a747300322815aae42a43dc6c23eb72f023a685706c0ed545c2c9fde9e1cdfe.json"
+      ],
+      "ranAfter": [
+        "navigate-and-schedule"
+      ],
+      "ranWith": [
+        "navigate-and-schedule"
+      ],
+      "passedTree": "dca89ab81993cd0b570a0d58d459cdf84f4cfefe",
+      "visitedPaths": [
+        "/"
+      ],
+      "readOnly": true
+    },
+    "navigate-and-schedule": {
+      "flowId": "navigate-and-schedule",
+      "specDigest": "a7c1268470e1da7c616e26139dcd0795f6a516b79cc1d4b2857e900dcd2e921a",
+      "status": "recorded",
+      "recordedAt": "2026-11-26T06:50:52.217Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "5292f3c6ad5784b901d2ec4575feea0a157297f53a36730146438db97c374747.json",
+        "fd8bcb87964a67e329e3c911213d3d18f3ac4930f881b06515a085347922fa8e.json",
+        "38336c19603fd599ca556d85ada8780ebaa953c8d5115462295fceafb1783519.json",
+        "09035e24e0a596e20559dc205c806888db4d5898ebf17865a972af05128a9f0e.json",
+        "b7b1c5fdff1ba1a98f8ae633bed77ed704b894db462b6e7b648cfdb10d5bc404.json"
+      ],
+      "ranAfter": [],
+      "ranWith": [],
+      "readOnly": true
+    },
+    "second-member-isolation": {
+      "flowId": "second-member-isolation",
+      "specDigest": "f02cf71f852d2f1464493c4e477b058b2153e1b8fe31ff371a1cbc6c50f9b938",
+      "status": "record-failed",
+      "recordedAt": "2026-11-26T06:50:52.218Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [],
+      "quarantined": true,
+      "quarantineFailure": "at steps[0] (\"Sign in\"): act ACTION_FAILED: during this run, ii: register failed: it gave up with the sign-in window still open after 60000 ms; clicked nothing; it shows no known control; agent.act failed: I couldn't sign in. The first attempt ended with the alert \"Sign-in did not complete. Try again.\" The header still read Guest. On the second attempt the Internet Identity window stayed open for…"
+    }
+  }
+}

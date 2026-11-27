@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "commit-and-ledger",
+    "kind": "interactive",
+    "goal": "A signed-in user scrubs a file, commits a certificate, finds it in the ledger after a reload and sees an error banner when verifying Filecoin PDP with no endpoint configured",
+    "requirementIndexes": [
+      0,
+      1,
+      2,
+      11,
+      14,
+      15,
+      17,
+      18
+    ],
+    "acceptanceCriteriaIndexes": [
+      4,
+      9
+    ],
+    "steps": [
+      "Sign in",
+      "Upload fixtures/doc.png to the file input",
+      "Press the Scrub button",
+      "Press the Commit certificate button",
+      "Open the Provenance Ledger tab",
+      "Reload the page",
+      "Open the Provenance Ledger tab",
+      "Press Verify Filecoin PDP on the certificate and submit the dialog with the endpoint https://pdp.example.com/check"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "credit"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "doc.png"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "SHA-256"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "committed"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Unverified"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Sovereign Scrub"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Unverified"
+      },
+      {
+        "afterStep": 7,
+        "expectText": "endpoint"
+      }
+    ],
+    "fixtures": [
+      {
+        "kind": "png",
+        "name": "doc.png"
+      }
+    ]
+  }
+}

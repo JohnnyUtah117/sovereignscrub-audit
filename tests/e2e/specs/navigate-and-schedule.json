@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "navigate-and-schedule",
+    "kind": "interactive",
+    "goal": "A guest opens the tabs, samples a release delay and looks up an unknown hash",
+    "requirementIndexes": [
+      12,
+      13,
+      16
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      7,
+      13,
+      15
+    ],
+    "steps": [
+      "Open the Scheduler tab",
+      "Turn on the timing noise toggle",
+      "Press the Sample delay button",
+      "Open the Ledger tab",
+      "Look up the hash 0000000000000000000000000000000000000000000000000000000000000000 in the public lookup and press Verify"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "epsilon"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Sample delay"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "minutes"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Verify"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "found"
+      }
+    ]
+  }
+}

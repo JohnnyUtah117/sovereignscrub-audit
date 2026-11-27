@@ -1,0 +1,208 @@
+type Value = 
+ variant {
+   "bool": bool;
+   float: float64;
+   "int": int;
+   "nat": nat;
+   "null";
+   "text": text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserAccount = 
+ record {
+   createdAt: Timestamp;
+   creditsBalance: nat;
+   "principal": principal;
+   tier: Tier;
+   totalAudits: nat;
+ };
+type TreasuryEntry = 
+ record {
+   amount: nat;
+   createdAt: Timestamp;
+   destination: text;
+   id: nat;
+   memo: text;
+   recordedBy: principal;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec HttpHeader;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: HttpRequestResult;
+ };
+type Timestamp = int;
+type Tier = 
+ variant {
+   Free;
+   Pro;
+ };
+type SystemTelemetry = 
+ record {
+   cycleBalance: nat;
+   totalCertificates: nat;
+ };
+type Result__1 = 
+ record {
+   hasMore: bool;
+   rows: vec vec Cell;
+ };
+type Result_7 = 
+ variant {
+   err: Error;
+   ok;
+ };
+type Result_6 = 
+ variant {
+   err: ApiError;
+   ok: AuditCertificate;
+ };
+type Result_5 = 
+ variant {
+   err: ApiError;
+   ok: vec principal;
+ };
+type Result_4 = 
+ variant {
+   err: ApiError;
+   ok: vec text;
+ };
+type Result_3 = 
+ variant {
+   err: ApiError;
+   ok: TreasuryEntry;
+ };
+type Result_2 = 
+ variant {
+   err: ApiError;
+   ok;
+ };
+type Result_1 = 
+ variant {
+   err: ApiError;
+   ok: UserAccount;
+ };
+type Result = 
+ variant {
+   err: ApiError;
+   ok: bool;
+ };
+type HttpRequestResult = 
+ record {
+   body: blob;
+   headers: vec HttpHeader;
+   status: nat;
+ };
+type HttpHeader = 
+ record {
+   name: text;
+   value: text;
+ };
+type Error = 
+ variant {
+   AmbiguousAttribute: record {
+                         field: text;
+                         sources: vec text;
+                       };
+   FrontendOriginMismatch: record {
+                             expected: vec text;
+                             got: text;
+                           };
+   FrontendOriginsNotConfigured;
+   MalformedCandid;
+   MissingField: text;
+   MixedSsoSources: record {
+                      otherKeys: vec text;
+                      ssoKeys: vec text;
+                    };
+   NoAttributes;
+   Stale: record {ageNs: nat;};
+   UnknownNonce;
+   UntrustedSsoSource: record {domain: text;};
+ };
+type CertificatePage = 
+ record {
+   items: vec AuditCertificate;
+   total: nat;
+ };
+type Cell = 
+ record {
+   name: text;
+   value: Value;
+ };
+type AuditCertificate = 
+ record {
+   createdAt: Timestamp;
+   fileCategory: text;
+   id: text;
+   ipfsCid: text;
+   osdpEpsilon: opt float64;
+   owner: principal;
+   pdpLastChecked: opt Timestamp;
+   pdpVerified: bool;
+   postScrubHash: text;
+   preScrubHash: text;
+   scheduledReleaseTime: int;
+   strippedTags: vec text;
+ };
+type ApiError = 
+ variant {
+   InsufficientCredits;
+   InvalidInput: text;
+   NotFound;
+   OutcallFailed: text;
+   Unauthorized;
+ };
+service : {
+  _initialize_access_control: () -> ();
+  _internet_identity_sign_in_finish: () -> (Result_7);
+  _internet_identity_sign_in_start: () -> (blob);
+  /// Admin only. Only https:// URLs are accepted.
+  addPdpEndpoint: (url: text) -> (Result_2);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  authorizeFacilitator: (facilitator: principal) -> (Result_2);
+  /// Authenticated callers only. Deducts 1 credit (Pro accounts are free). A duplicate postHash returns the existing certificate.
+  commitAuditCertificate: (preHash: text, postHash: text, cid: text,
+   category: text, tags: vec text, epsilon: opt float64, releaseTime: 
+   int) -> (Result_6);
+  execute: (qJson: text) -> (Result__1) query;
+  getApiDoc: () -> (text) query;
+  getCallerUserRole: () -> (UserRole) query;
+  /// Creates a Free account with 5 starting credits on first signed-in use.
+  getMyAccount: () -> (Result_1);
+  /// Admin only.
+  getSystemTelemetry: () -> (SystemTelemetry) query;
+  /// The caller's own certificates only.
+  getUserCertificates: (page: nat, pageSize: nat) -> (CertificatePage) query;
+  isCallerAdmin: () -> (bool) query;
+  listFacilitators: () -> (Result_5) query;
+  listPdpEndpoints: () -> (Result_4) query;
+  /// Bookkeeping only: records an Admin treasury withdrawal in the log; it does not move funds.
+  recordTreasuryWithdrawal: (amount: nat, destination: text, memo: text) ->
+   (Result_3);
+  /// Admin or authorised facilitator only. Rejects a reused txReference. Credits the caller's own account.
+  recordX402Payment: (txReference: text, creditsPurchased: nat) -> (Result_1);
+  /// Admin or authorised facilitator only. Rejects a reused txReference. Credits the target user's account.
+  recordX402PaymentFor: (target: principal, txReference: text,
+   creditsPurchased: nat) -> (Result_1);
+  removePdpEndpoint: (url: text) -> (Result_2);
+  revokeFacilitator: (facilitator: principal) -> (Result_2);
+  schema: () -> (text) query;
+  setUserTier: (user: principal, tier: Tier) -> (Result_1);
+  /// Callback for HTTPS outcalls; strips non-deterministic headers.
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  /// Public. Matches post-scrub hash, pre-scrub hash or IPFS CID.
+  verifyByHashOrCid: (queryHash: text) -> (opt AuditCertificate) query;
+  /// HTTPS outcall (max_response_bytes 2048, transform wired from main.mo). Owner only, allow-listed URLs only.
+  verifyFilecoinPdpProof: (certId: text, pdpApiUrl: text) -> (Result);
+}

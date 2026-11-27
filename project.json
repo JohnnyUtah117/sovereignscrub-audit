@@ -1,0 +1,22 @@
+{
+  "overview": "A privacy-first document metadata auditor that scrubs files in the browser and records only hashes and audit certificates on-chain.",
+  "features": [
+    "Inspect and scrub document and image metadata entirely in the browser",
+    "Risk scan with Low, High or Critical severity",
+    "Pre and post scrub SHA-256 and IPFS CIDv1 hashes with instant clean download",
+    "Optional randomized release scheduler for anti-batching",
+    "On-chain provenance ledger with public hash or CID verification",
+    "Filecoin PDP verification badge per certificate",
+    "Sign in with Internet Identity or try 3 free guest audits",
+    "Credits, Pro tier and Admin console"
+  ],
+  "category": "productivity",
+  "tags": [
+    "privacy",
+    "metadata",
+    "provenance",
+    "audit",
+    "security"
+  ],
+  "last_updated": "2026-11-26T05:05:33.948Z"
+}

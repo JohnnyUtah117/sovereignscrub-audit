@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "admin-endpoints",
+    "kind": "interactive",
+    "goal": "The Admin opens the Admin section and adds a Filecoin verifier endpoint",
+    "requirementIndexes": [
+      5
+    ],
+    "acceptanceCriteriaIndexes": [
+      12
+    ],
+    "steps": [
+      "Sign in",
+      "Open the Admin tab",
+      "Add the endpoint https://pdp.example.com/check and press Add"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Admin"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "telemetry"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "pdp.example.com"
+      }
+    ]
+  }
+}

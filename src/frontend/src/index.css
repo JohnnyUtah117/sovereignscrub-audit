@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@layer base {
+  /* Dark "forensic instrument" theme — the only theme. :root and .dark are identical. */
+  :root,
+  .dark {
+    color-scheme: dark;
+
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.375rem;
+
+    --background: 0.16 0.012 255;
+    --foreground: 0.94 0.008 95;
+    --card: 0.205 0.014 255;
+    --card-foreground: 0.94 0.008 95;
+    --popover: 0.24 0.016 255;
+    --popover-foreground: 0.94 0.008 95;
+
+    /* Bone / redaction-paper primary */
+    --primary: 0.9 0.025 95;
+    --primary-foreground: 0.16 0.012 255;
+
+    --secondary: 0.26 0.018 255;
+    --secondary-foreground: 0.88 0.01 95;
+    --muted: 0.235 0.015 255;
+    --muted-foreground: 0.72 0.018 255;
+
+    /* Verification cyan: hashes, CIDs, verified, focus */
+    --accent: 0.78 0.11 215;
+    --accent-foreground: 0.16 0.02 235;
+
+    /* Critical */
+    --destructive: 0.66 0.21 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    /* Low (clean / verified) */
+    --success: 0.76 0.14 160;
+    --success-foreground: 0.17 0.04 160;
+    /* High (warning) */
+    --warning: 0.8 0.15 75;
+    --warning-foreground: 0.2 0.05 75;
+
+    --border: 0.32 0.018 255;
+    --input: 0.3 0.018 255;
+    --ring: 0.78 0.11 215;
+
+    --chart-1: 0.78 0.11 215;
+    --chart-2: 0.76 0.14 160;
+    --chart-3: 0.8 0.15 75;
+    --chart-4: 0.66 0.21 25;
+    --chart-5: 0.9 0.025 95;
+
+    --sidebar: 0.19 0.013 255;
+    --sidebar-foreground: 0.94 0.008 95;
+    --sidebar-primary: 0.9 0.025 95;
+    --sidebar-primary-foreground: 0.16 0.012 255;
+    --sidebar-accent: 0.26 0.018 255;
+    --sidebar-accent-foreground: 0.88 0.01 95;
+    --sidebar-border: 0.32 0.018 255;
+    --sidebar-ring: 0.78 0.11 215;
+
+    --gradient-subtle: linear-gradient(
+      180deg,
+      oklch(0.22 0.016 255) 0%,
+      oklch(0.16 0.012 255) 100%
+    );
+    --gradient-accent: linear-gradient(
+      135deg,
+      oklch(0.9 0.025 95) 0%,
+      oklch(0.78 0.11 215) 100%
+    );
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: oklch(var(--accent) / 0.35);
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, outline-color, opacity, box-shadow,
+      transform, filter, backdrop-filter;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Faint engineering-grid texture for page background */
+  .bg-grid {
+    background-image: linear-gradient(
+        oklch(var(--border) / 0.25) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, oklch(var(--border) / 0.25) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .bg-gradient-subtle {
+    background-image: var(--gradient-subtle);
+  }
+
+  .text-gradient-accent {
+    background-image: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hashes, CIDs, principals */
+  .hash-text {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    word-break: break-all;
+    color: oklch(var(--accent));
+  }
+
+  /* Small uppercase section label */
+  .label-caps {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: oklch(var(--muted-foreground));
+  }
+
+  /* Severity badges: tinted fill, solid border-left tick, full-strength text */
+  .severity-low,
+  .severity-high,
+  .severity-critical {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .severity-low {
+    color: oklch(var(--success));
+    background: oklch(var(--success) / 0.14);
+    border: 1px solid oklch(var(--success) / 0.4);
+  }
+  .severity-high {
+    color: oklch(var(--warning));
+    background: oklch(var(--warning) / 0.14);
+    border: 1px solid oklch(var(--warning) / 0.45);
+  }
+  .severity-critical {
+    color: oklch(0.76 0.17 25);
+    background: oklch(var(--destructive) / 0.18);
+    border: 1px solid oklch(var(--destructive) / 0.6);
+  }
+
+  /* Severity row accent (left rule on findings) */
+  .rule-low {
+    border-left: 3px solid oklch(var(--success));
+  }
+  .rule-high {
+    border-left: 3px solid oklch(var(--warning));
+  }
+  .rule-critical {
+    border-left: 3px solid oklch(var(--destructive));
+  }
+
+  /* Redaction bar: solid block that wipes over sensitive text */
+  .redaction-bar {
+    background: oklch(0.08 0.005 255);
+    color: transparent;
+    border-radius: 2px;
+    padding: 0 0.25rem;
+    user-select: none;
+    box-shadow: 0 0 0 1px oklch(var(--border));
+  }
+
+  /* Dashed drop zone */
+  .dropzone {
+    border: 1.5px dashed oklch(var(--border));
+    background: oklch(var(--card) / 0.6);
+  }
+  .dropzone[data-active="true"] {
+    border-color: oklch(var(--accent));
+    background: oklch(var(--accent) / 0.08);
+  }
+}

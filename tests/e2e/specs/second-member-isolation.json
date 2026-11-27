@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "second-member-isolation",
+    "kind": "interactive",
+    "goal": "A second member sees an empty ledger and no admin controls",
+    "requirementIndexes": [
+      22
+    ],
+    "acceptanceCriteriaIndexes": [
+      6
+    ],
+    "persona": "second-member",
+    "steps": [
+      "Sign in",
+      "Open the Provenance Ledger tab"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Sovereign Scrub"
+      },
+      {
+        "afterStep": 0,
+        "expectNoText": "Facilitator"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "No certificates yet"
+      }
+    ]
+  }
+}

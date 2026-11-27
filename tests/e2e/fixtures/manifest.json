@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "fixtures": [
+    {
+      "name": "doc.png",
+      "kind": "png",
+      "bytes": 77156,
+      "sha256": "54bb3b896b838327c368237bd73433529b810d231ea259fbc2f38488c12abb87",
+      "spec": {
+        "kind": "png",
+        "name": "doc.png"
+      }
+    },
+    {
+      "name": "photo.jpg",
+      "kind": "jpg",
+      "bytes": 3041,
+      "sha256": "f549f8b8eedac7785937cbfc6dc1f56870bd59f328de76bcf5ca820d54b7b081",
+      "spec": {
+        "kind": "jpg",
+        "name": "photo.jpg"
+      }
+    }
+  ]
+}

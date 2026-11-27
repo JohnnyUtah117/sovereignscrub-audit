@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-26T05:25:13.934Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"OSDP Release Scheduler\"",
+        "target": {
+          "role": "link",
+          "name": "OSDP Release Scheduler"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "navigate-and-schedule.e2e.ts::navigate-and-schedule",
+      "targetId": "web",
+      "instructionDigest": "7dbe63f78bce04799eb2e1ba1d8cd6d2a977f9dbb9d942711aecd65ea8533964",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "Opened the OSDP Release Scheduler tab (/scheduler). The page shows the timing noise toggle, currently Off.",
+    "startPath": "/",
+    "endPath": "/scheduler",
+    "endAnchors": [
+      {
+        "role": "status",
+        "name": "Guest mode You can try the sampler without signing in. These settings stay in this browser session and are not written to the backend."
+      },
+      {
+        "role": "heading",
+        "name": "Break batch timing correlation"
+      },
+      {
+        "text": "Anti-batching adds one-sided noise to the release time so a burst of scrubbed files cannot be linked by when they appear. The delay is sampled locally in your browser with secure randomness. The epsilon and the release time are stored with the certificate when you commit."
+      },
+      {
+        "text": "Guest mode"
+      },
+      {
+        "text": "You can try the sampler without signing in. These settings stay in this browser session and are not written to the backend."
+      },
+      {
+        "text": "Timing noise"
+      },
+      {
+        "role": "heading",
+        "name": "Zero-Inflated Uniform release delay"
+      },
+      {
+        "text": "Off by default. When off, the release time equals the current time."
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "Inspect and scrub a document locally"
+      },
+      {
+        "text": "Reveal leaked EXIF, XMP, IPTC and document properties, strip them in your browser, then fingerprint the clean file with SHA-256 and an IPFS CID."
+      },
+      {
+        "text": "3 of 3 guest scrubs left this session"
+      },
+      {
+        "text": "Drop a file here or click to browse"
+      },
+      {
+        "text": ".pdf .jpg .jpeg .png .docx"
+      },
+      {
+        "text": "Parsed, stripped and hashed in this tab. Nothing is uploaded."
+      },
+      {
+        "role": "button",
+        "name": "Choose files to inspect"
+      },
+      {
+        "text": "Redaction policy"
+      }
+    ],
+    "endWaitMs": 11588,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

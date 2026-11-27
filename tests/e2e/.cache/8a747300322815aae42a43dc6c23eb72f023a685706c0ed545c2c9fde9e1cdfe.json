@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-26T05:25:38.456Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Scrub metadata\"",
+        "target": {
+          "role": "button",
+          "name": "Scrub metadata"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "guest-scrub-limit.e2e.ts::guest-scrub-limit",
+      "targetId": "web",
+      "instructionDigest": "7ed0fb93532b51a2f1af5069fca5ab41361d357a49c07f46a5d47479b023f5cc",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "Pressed Scrub metadata at 0 of 3 free audits left; app showed \"Guest limit reached\" notice (Guests can scrub 3 files per browser session) with Sign in and Dismiss buttons.",
+    "startPath": "/",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "role": "status",
+        "name": "Guest limit reached Guests can scrub 3 files per browser session. Sign in with Internet Identity to keep scrubbing. Sign in Dismiss"
+      },
+      {
+        "text": "Guest limit reached"
+      },
+      {
+        "text": "Guests can scrub 3 files per browser session. Sign in with Internet Identity to keep scrubbing."
+      },
+      {
+        "role": "button",
+        "name": "Sign in"
+      },
+      {
+        "role": "button",
+        "name": "Dismiss"
+      }
+    ],
+    "endWaitMs": 11513,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

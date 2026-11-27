@@ -1,0 +1,147 @@
+// Version: 4.0.0
+type AccessControlState__204832294 =
+  {
+    var adminAssigned : Bool;
+    userRoles : Map__325781230<Principal, UserRole__256279894>
+  };
+type AuditCertificate__77254366 =
+  {
+    createdAt : Timestamp__301639476;
+    fileCategory : Text;
+    id : Text;
+    ipfsCid : Text;
+    osdpEpsilon : ?Float;
+    owner : Principal;
+    pdpLastChecked : ?Timestamp__301639476;
+    pdpVerified : Bool;
+    postScrubHash : Text;
+    preScrubHash : Text;
+    scheduledReleaseTime : Int;
+    strippedTags : [Text]
+  };
+type AuditCertificate__819737908 =
+  {
+    createdAt : Int;
+    fileCategory : Text;
+    id : Text;
+    ipfsCid : Text;
+    osdpEpsilon : ?Float;
+    owner : Principal;
+    pdpLastChecked : ?Int;
+    pdpVerified : Bool;
+    postScrubHash : Text;
+    preScrubHash : Text;
+    scheduledReleaseTime : Int;
+    strippedTags : [Text]
+  };
+type Data__277324022<T> = {var count : Nat__428897543; elements : [var ?T]};
+type Data__665548332<K, V> =
+  {var count : Nat__428897543; kvs : [var ?(K, V)]};
+type Internal__537712869<T> =
+  {children : [var ?Node__876482753<T>]; data : Data__277324022<T>};
+type Internal__617616743<K, V> =
+  {children : [var ?Node__400757006<K, V>]; data : Data__665548332<K, V>};
+type Leaf__570720396<T> = {data : Data__277324022<T>};
+type Leaf__911158411<K, V> = {data : Data__665548332<K, V>};
+type List__330334142<T> =
+  {
+    var blockIndex : Nat__428897543;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__428897543
+  };
+type List__50576827<T> = List__330334142<T>;
+type Map__30440623<K, V> =
+  {var root : Node__400757006<K, V>; var size : Nat__428897543};
+type Map__325781230<K, V> = Map__51224778<K, V>;
+type Map__51224778<K, V> = Map__30440623<K, V>;
+type Nat__428897543 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__769816496 =
+  {
+    accessControlState : AccessControlState__204832294;
+    accounts : Map__325781230<Principal, UserAccount__234408822>;
+    certificates : Map__325781230<Text, AuditCertificate__819737908>;
+    counters : {var nextCertId : Nat; var nextTreasuryId : Nat};
+    facilitators : Set__249752502<Principal>;
+    pdpAllowList : Set__249752502<Text>;
+    treasuryLog : List__50576827<TreasuryEntry__550731470>;
+    usedTxRefs : Set__249752502<Text>
+  };
+type Node__400757006<K, V> =
+  {#internal : Internal__617616743<K, V>; #leaf : Leaf__911158411<K, V>};
+type Node__876482753<T> =
+  {#internal : Internal__537712869<T>; #leaf : Leaf__570720396<T>};
+type OldActor__512397517 = {};
+type Set__249752502<T> = Set__823190936<T>;
+type Set__823190936<T> =
+  {var root : Node__876482753<T>; var size : Nat__428897543};
+type Tier__337424587 = {#Free; #Pro};
+type Timestamp__301639476 = Int;
+type TreasuryEntry__550731470 =
+  {
+    amount : Nat;
+    createdAt : Int;
+    destination : Text;
+    id : Nat;
+    memo : Text;
+    recordedBy : Principal
+  };
+type TreasuryEntry__643529642 =
+  {
+    amount : Nat;
+    createdAt : Timestamp__301639476;
+    destination : Text;
+    id : Nat;
+    memo : Text;
+    recordedBy : Principal
+  };
+type UserAccount__234408822 =
+  {
+    createdAt : Int;
+    creditsBalance : Nat;
+    principal : Principal;
+    tier : {#Free; #Pro};
+    totalAudits : Nat
+  };
+type UserAccount__525292681 =
+  {
+    createdAt : Timestamp__301639476;
+    creditsBalance : Nat;
+    principal : Principal;
+    tier : Tier__337424587;
+    totalAudits : Nat
+  };
+type UserRole__256279894 = {#admin; #guest; #user};
+{
+  "00000000_000000" : OldActor__512397517 -> NewActor__769816496
+}
+actor  {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__325781230<Principal, UserRole__256279894>
+    };
+  stable accounts :
+    {
+      var root : Node__400757006<Principal, UserAccount__525292681>;
+      var size : Nat__428897543
+    };
+  stable certificates :
+    {
+      var root : Node__400757006<Text, AuditCertificate__77254366>;
+      var size : Nat__428897543
+    };
+  stable counters : {var nextCertId : Nat; var nextTreasuryId : Nat};
+  stable facilitators :
+    {var root : Node__876482753<Principal>; var size : Nat__428897543};
+  stable pdpAllowList :
+    {var root : Node__876482753<Text>; var size : Nat__428897543};
+  stable treasuryLog :
+    {
+      var blockIndex : Nat__428897543;
+      var blocks : [var [var ?TreasuryEntry__643529642]];
+      var elementIndex : Nat__428897543
+    };
+  stable usedTxRefs :
+    {var root : Node__876482753<Text>; var size : Nat__428897543}
+};

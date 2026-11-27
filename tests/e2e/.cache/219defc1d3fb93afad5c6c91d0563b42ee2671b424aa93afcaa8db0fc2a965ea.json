@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-26T05:25:38.453Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Scrub metadata\"",
+        "target": {
+          "role": "button",
+          "name": "Scrub metadata"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "guest-scrub-limit.e2e.ts::guest-scrub-limit",
+      "targetId": "web",
+      "instructionDigest": "a3ed98f102c662e654271473c52277889c1f9b864cc692e53a55ae713771eb4a",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 2,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "Pressed Scrub metadata; the scrub completed. The counter now reads \"0 of 3 free audits left\", the Scrub button is disabled, and the finding is marked Stripped.",
+    "startPath": "/",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "text": "0 of 3 free audits left"
+      },
+      {
+        "text": "0 of 3 guest scrubs left this session"
+      },
+      {
+        "text": "Stripped"
+      },
+      {
+        "role": "button",
+        "name": "Download photo-clean.jpg again"
+      },
+      {
+        "role": "listitem",
+        "name": "JPEG:Comment Document Stripped Low Value hidden"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "1 of 3 free audits left"
+      },
+      {
+        "text": "1 of 3 guest scrubs left this session"
+      },
+      {
+        "role": "listitem",
+        "name": "JPEG:Comment Document Low Value hidden"
+      }
+    ],
+    "endWaitMs": 11490,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

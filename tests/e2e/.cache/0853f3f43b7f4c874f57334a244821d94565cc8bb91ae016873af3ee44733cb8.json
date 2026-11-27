@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-26T05:25:38.455Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "upload",
+        "summary": "upload \"fixtures/photo.jpg\" to button \"Choose files to inspect\"",
+        "target": {
+          "role": "button",
+          "name": "Choose files to inspect"
+        },
+        "paths": [
+          "fixtures/photo.jpg"
+        ]
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "guest-scrub-limit.e2e.ts::guest-scrub-limit",
+      "targetId": "web",
+      "instructionDigest": "9b65fd6a3d0f01183f56b59f4d4bec36d0dc2817229fe789e23199c7918b4827",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 3,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "Uploaded fixtures/photo.jpg; pre-scrub risk scan for photo.jpg shows again and Scrub metadata is enabled. I did not press it.",
+    "startPath": "/",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "role": "listitem",
+        "name": "JPEG:Comment Document Low Value hidden"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Stripped"
+      },
+      {
+        "role": "button",
+        "name": "Download photo-clean.jpg again"
+      },
+      {
+        "role": "listitem",
+        "name": "JPEG:Comment Document Stripped Low Value hidden"
+      }
+    ],
+    "endWaitMs": 11430,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-26T05:25:13.936Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "check",
+        "summary": "check switch \"Enable Zero-Inflated Uniform timing noi…\"",
+        "target": {
+          "role": "switch",
+          "name": "Enable Zero-Inflated Uniform timing noise"
+        },
+        "checked": true
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "navigate-and-schedule.e2e.ts::navigate-and-schedule",
+      "targetId": "web",
+      "instructionDigest": "b999f092cf1606a796a92e7ef5465c485c591bd065986cdd50a20e6583293df4",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "Timing noise toggle is now On (switch checked); Sample delay button is enabled, not pressed.",
+    "startPath": "/scheduler",
+    "endPath": "/scheduler",
+    "endAnchors": [
+      {
+        "text": "On"
+      },
+      {
+        "role": "switch",
+        "name": "Enable Zero-Inflated Uniform timing noise",
+        "states": [
+          "checked"
+        ]
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Off"
+      },
+      {
+        "text": "Noise is off: immediate release"
+      },
+      {
+        "text": "The release time equals the current time when you commit. Turn on timing noise to sample a delay."
+      },
+      {
+        "role": "switch",
+        "name": "Enable Zero-Inflated Uniform timing noise"
+      }
+    ],
+    "endWaitMs": 11432,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
